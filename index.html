@@ -96,8 +96,8 @@ section{padding-block:clamp(80px, 10vw, 128px)}
   .hero{padding-top:calc(64px + 36px)}
   .marca b{font-size:21px}
   .abre-menu{display:flex}
-  .menu{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 22px;background:var(--papel);border-bottom:1px solid var(--linha);box-shadow:0 24px 40px -24px rgba(46,58,107,.35);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s}
-  .menu.aberto{opacity:1;transform:none;pointer-events:auto}
+  .menu{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 22px;background:var(--papel);border-bottom:1px solid var(--linha);box-shadow:0 24px 40px -24px rgba(46,58,107,.35);opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none;overflow-y:auto;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);transition:opacity .2s,transform .2s}
+  .menu.aberto{opacity:1;transform:none;visibility:visible;pointer-events:auto}
   .menu a{padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px}
   .menu .btn{margin-top:16px;justify-content:center;border-bottom:0;padding:15px 20px;font-size:15.5px;width:100%}
 }
@@ -189,6 +189,16 @@ section{padding-block:clamp(80px, 10vw, 128px)}
 .linha-tempo li:last-child::before{background:var(--ouro);border-color:var(--ouro)}
 .linha-tempo li span{display:block;font-family:var(--display);font-size:18px;color:var(--ouro);margin-bottom:4px;font-variant-numeric:tabular-nums}
 .prova .nota{margin-top:64px;font-family:var(--display);font-style:italic;font-size:clamp(24px, 2.8vw, 32px);line-height:1.3;color:var(--lilas);max-width:34ch}
+
+/* Bastidores do podcast */
+.podcast{background:var(--areia)}
+.podcast .cabeca{align-items:center;margin-inline:auto;gap:12px;text-align:center}
+.podcast-post{width:min(100%, 480px);margin:clamp(24px, 4vw, 40px) auto 0;padding:clamp(14px, 2.5vw, 22px);border:1px solid var(--linha);border-radius:20px;background:var(--papel)}
+.podcast-post .foto{aspect-ratio:4/5}
+.podcast-post .foto img{object-position:center 50%}
+.podcast-post figcaption{padding:22px 6px 4px}
+.podcast-post figcaption time{display:block;margin-bottom:8px;color:var(--tinta-2);font-size:13px;font-weight:600}
+.podcast-post figcaption p{line-height:1.6}
 
 /* Transformação */
 .mudancas{display:grid;grid-template-columns:repeat(3, 1fr);gap:24px;margin-top:60px}
@@ -349,6 +359,7 @@ footer b{color:var(--papel);font-weight:500}
       <a href="#prova">A prova</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#perguntas">Perguntas</a>
+      <a href="#alma-de-coruja">Alma de Coruja</a>
       <a class="btn btn-indigo" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20Leandro!%20Vim%20pela%20p%C3%A1gina%20da%20mentoria%20e%20quero%20entender%20se%20ela%20faz%20sentido%20para%20o%20meu%20momento." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg>Quero conversar</a>
     </div>
     <button class="abre-menu" id="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
@@ -774,6 +785,24 @@ footer b{color:var(--papel);font-weight:500}
         <p>O investimento é apresentado na conversa pelo WhatsApp, depois que eu entender o seu momento e o que você busca.</p>
       </details>
     </div>
+  </div>
+</section>
+
+<section class="podcast" id="alma-de-coruja" aria-labelledby="titulo-alma-de-coruja">
+  <div class="wrap">
+    <div class="cabeca">
+      <div class="eyebrow">Bastidores do podcast</div>
+      <h2 class="h2" id="titulo-alma-de-coruja">Alma de Coruja</h2>
+    </div>
+    <figure class="podcast-post">
+      <div class="foto foto-real">
+        <img src="img/alma-de-coruja-a-caminho-2026-12-10.svg" width="899" height="1599" loading="lazy" decoding="async" alt="Selfie de duas pessoas sorrindo dentro do carro, a caminho da gravação do podcast">
+      </div>
+      <figcaption>
+        <time datetime="2026-12-10T09:00:00-03:00">10 de dezembro de 2026 · 9h</time>
+        <p>A gente está a caminho da gravação do podcast Alma de Coruja. Vamos encontrar a Bruxinha Teresa, a Aline Rosa, a Cris Meinberg e o Adão. Hoje promete ser um dia bem produtivo!</p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 

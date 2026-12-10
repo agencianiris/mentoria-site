@@ -196,6 +196,20 @@ section{padding-block:clamp(80px, 10vw, 128px)}
 .podcast-post{width:min(100%, 480px);margin:clamp(24px, 4vw, 40px) auto 0;padding:clamp(14px, 2.5vw, 22px);border:1px solid var(--linha);border-radius:20px;background:var(--papel)}
 .podcast-post .foto{aspect-ratio:4/5}
 .podcast-post .foto img{object-position:center 50%}
+.podcast-carousel{min-width:0}
+.podcast-carousel-track{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.podcast-carousel-track::-webkit-scrollbar{display:none}
+.podcast-carousel-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;background:var(--areia)}
+.podcast-carousel .podcast-carousel-slide:not(:first-child) img{object-fit:contain}
+.podcast-carousel-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;color:var(--indigo)}
+.podcast-carousel-tools[hidden]{display:none}
+.podcast-carousel-tools button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--linha);border-radius:50%;background:var(--areia);color:var(--indigo);cursor:pointer}
+.podcast-carousel-tools button[aria-disabled="true"]{color:var(--tinta-2);opacity:.5;cursor:default}
+.podcast-carousel-tools button:not([aria-disabled="true"]):hover{background:var(--lilas-soft)}
+.podcast-carousel-track:focus-visible,.podcast-carousel-tools button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.podcast-carousel-tools svg{width:18px;height:18px}
+.podcast-carousel-meta{display:flex;align-items:center;gap:4px;flex-direction:column;text-align:center;font-size:12px;line-height:1.2;font-weight:600}
+.podcast-carousel-status{font-variant-numeric:tabular-nums}
 .podcast-post figcaption{padding:22px 6px 4px}
 .podcast-post figcaption time{display:block;margin-bottom:8px;color:var(--tinta-2);font-size:13px;font-weight:600}
 .podcast-post figcaption p{line-height:1.6}
@@ -795,8 +809,29 @@ footer b{color:var(--papel);font-weight:500}
       <h2 class="h2" id="titulo-alma-de-coruja">Alma de Coruja</h2>
     </div>
     <figure class="podcast-post">
-      <div class="foto foto-real">
-        <img src="img/alma-de-coruja-a-caminho-2026-12-10.svg" width="899" height="1599" loading="lazy" decoding="async" alt="Selfie de duas pessoas sorrindo dentro do carro, a caminho da gravação do podcast">
+      <div class="podcast-carousel" role="group" aria-roledescription="carrossel" aria-label="Fotos dos bastidores do Alma de Coruja">
+        <div class="podcast-carousel-track" id="fotos-alma-de-coruja" tabindex="0" aria-label="Faixa de fotos">
+          <div class="foto foto-real podcast-carousel-slide" role="group" aria-label="Foto 1 de 4">
+            <img src="img/alma-de-coruja-a-caminho-2026-12-10.svg" width="899" height="1599" decoding="async" alt="Selfie de duas pessoas sorrindo dentro do carro, a caminho da gravação do podcast">
+          </div>
+          <div class="foto foto-real podcast-carousel-slide" role="group" aria-label="Foto 2 de 4">
+            <img src="img/alma-de-coruja-estudio-2026-12-10-1.svg" width="1200" height="1600" loading="lazy" decoding="async" alt="Duas pessoas conversam ao microfone na mesa, diante da tela do podcast Alma de Coruja">
+          </div>
+          <div class="foto foto-real podcast-carousel-slide" role="group" aria-label="Foto 3 de 4">
+            <img src="img/alma-de-coruja-estudio-2026-12-10-2.svg" width="1200" height="1600" loading="lazy" decoding="async" alt="Câmera em primeiro plano e duas pessoas sentadas no estúdio, mostrando canecas de coruja">
+          </div>
+          <div class="foto foto-real podcast-carousel-slide" role="group" aria-label="Foto 4 de 4">
+            <img src="img/alma-de-coruja-estudio-2026-12-10-3.svg" width="1200" height="1600" loading="lazy" decoding="async" alt="Duas pessoas em pé no estúdio, lado a lado, segurando canecas em forma de coruja">
+          </div>
+        </div>
+        <div class="podcast-carousel-tools" hidden>
+          <button type="button" aria-controls="fotos-alma-de-coruja" aria-label="Foto anterior" aria-disabled="true" data-passo="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div class="podcast-carousel-meta">
+            <span class="podcast-carousel-status" role="status" aria-live="polite" aria-atomic="true">Foto 1 de 4</span>
+            <span>Deslize ou use as setas</span>
+          </div>
+          <button type="button" aria-controls="fotos-alma-de-coruja" aria-label="Próxima foto" data-passo="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
       </div>
       <figcaption>
         <time datetime="2026-12-10T09:00:00-03:00">10 de dezembro de 2026 · 9h</time>
@@ -848,6 +883,57 @@ document.querySelectorAll('.cal').forEach(function(cal){
     botao.setAttribute('aria-expanded', aberto?'true':'false');
   });
   menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu.classList.remove('aberto'); botao.setAttribute('aria-expanded','false'); }); });
+})();
+</script>
+<script>
+(function(){
+  var carrossel = document.querySelector('.podcast-carousel');
+  var faixa = carrossel.querySelector('.podcast-carousel-track');
+  var fotos = faixa.querySelectorAll('.podcast-carousel-slide');
+  if (fotos.length < 2) return;
+  var ferramentas = carrossel.querySelector('.podcast-carousel-tools');
+  var anterior = ferramentas.querySelector('[data-passo="-1"]');
+  var proxima = ferramentas.querySelector('[data-passo="1"]');
+  var estado = carrossel.querySelector('.podcast-carousel-status');
+  var atual = 0;
+  var alvo = null;
+  var espera;
+  ferramentas.hidden = false;
+  function posicao(){
+    return Math.max(0, Math.min(fotos.length - 1, Math.round(faixa.scrollLeft / (faixa.clientWidth || 1))));
+  }
+  function atualizar(){
+    atual = posicao();
+    var texto = 'Foto ' + (atual + 1) + ' de ' + fotos.length;
+    if (estado.textContent !== texto) estado.textContent = texto;
+    anterior.setAttribute('aria-disabled', String(atual === 0));
+    proxima.setAttribute('aria-disabled', String(atual === fotos.length - 1));
+  }
+  function mover(passo){
+    var base = alvo === null ? posicao() : alvo;
+    var destino = Math.max(0, Math.min(fotos.length - 1, base + passo));
+    if (destino === base) return;
+    alvo = destino;
+    faixa.scrollTo({left: fotos[destino].offsetLeft - fotos[0].offsetLeft,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  anterior.addEventListener('click', function(){ mover(-1); });
+  proxima.addEventListener('click', function(){ mover(1); });
+  faixa.addEventListener('pointerdown', function(){ alvo = null; }, {passive:true});
+  faixa.addEventListener('wheel', function(){ alvo = null; }, {passive:true});
+  faixa.addEventListener('scroll', function(){
+    clearTimeout(espera);
+    espera = setTimeout(function(){ atualizar(); alvo = null; }, 100);
+  }, {passive:true});
+  faixa.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var passos = {ArrowLeft:-1, ArrowRight:1, Home:-fotos.length, End:fotos.length};
+    if (!Object.prototype.hasOwnProperty.call(passos, e.key)) return;
+    e.preventDefault();
+    mover(passos[e.key]);
+  });
+  window.addEventListener('resize', atualizar);
+  atualizar();
 })();
 </script>
 </body>

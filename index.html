@@ -78,19 +78,19 @@ section{padding-block:clamp(80px, 10vw, 128px)}
 /* Menu fixo */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;background:rgba(243,237,228,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
 .topbar.rolou{background:rgba(250,247,242,.95);border-bottom-color:var(--linha);box-shadow:0 10px 30px -24px rgba(46,58,107,.5)}
-.topbar .wrap{max-width:1280px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .marca{display:flex;flex-direction:column;line-height:1.05;text-decoration:none}
 .marca b{font-family:var(--display);font-weight:500;font-size:23px;color:var(--indigo);letter-spacing:-.01em}
-.marca span{white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);margin-top:4px}
+.marca span{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);margin-top:4px}
 .menu{display:flex;align-items:center;gap:26px}
-.menu a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;color:var(--tinta);transition:color .2s}
+.menu a{text-decoration:none;font-size:15px;font-weight:500;color:var(--tinta);transition:color .2s}
 .menu a:hover{color:var(--indigo)}
 .menu .btn{padding:11px 20px;font-size:14.5px;color:var(--papel)}
 .menu .btn:hover{color:var(--papel)}
 .menu .btn svg{width:18px;height:18px}
 .abre-menu{display:none;width:44px;height:44px;border:0;background:none;color:var(--indigo);cursor:pointer;align-items:center;justify-content:center}
 .abre-menu svg{width:26px;height:26px}
-@media (max-width:1279px){
+@media (max-width:960px){
   .topbar{height:64px}
   html{scroll-padding-top:64px}
   .hero{padding-top:calc(64px + 36px)}
@@ -320,9 +320,6 @@ section{padding-block:clamp(80px, 10vw, 128px)}
 .bolha.ele{align-self:flex-start;background:var(--papel);color:var(--tinta);border-bottom-left-radius:4px}
 
 /* Perguntas */
-.advogado{background:var(--lilas-soft)}
-.advogado .faq summary::after{background:var(--papel)}
-.aviso-legal{margin-top:28px;font-size:14px;color:var(--tinta-2)}
 .faq{margin-top:48px;border-top:1px solid var(--linha)}
 .faq details{border-bottom:1px solid var(--linha)}
 .faq summary{cursor:pointer;list-style:none;padding:26px 48px 26px 0;position:relative;font-family:var(--display);font-size:clamp(20px, 2.2vw, 24px);font-weight:500;color:var(--indigo);line-height:1.3}
@@ -376,7 +373,6 @@ footer b{color:var(--papel);font-weight:500}
       <a href="#prova">A prova</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#perguntas">Perguntas</a>
-      <a href="#pergunte-ao-advogado">Pergunte ao advogado</a>
       <a href="#alma-de-coruja">Alma de Coruja</a>
       <a class="btn btn-indigo" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20Leandro!%20Vim%20pela%20p%C3%A1gina%20da%20mentoria%20e%20quero%20entender%20se%20ela%20faz%20sentido%20para%20o%20meu%20momento." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg>Quero conversar</a>
     </div>
@@ -803,59 +799,6 @@ footer b{color:var(--papel);font-weight:500}
         <p>O investimento é apresentado na conversa pelo WhatsApp, depois que eu entender o seu momento e o que você busca.</p>
       </details>
     </div>
-  </div>
-</section>
-
-<section class="advogado" id="pergunte-ao-advogado">
-  <div class="wrap narrow">
-    <div class="cabeca">
-      <div class="eyebrow">Direito civil</div>
-      <h2 class="h2">Pergunte ao advogado</h2>
-      <p class="lead">Dez dúvidas comuns do dia a dia sobre contratos, imóveis, família e herança, respondidas em linguagem simples.</p>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>Contrato verbal tem validade?</summary>
-        <p>Em regra, tem. A lei só exige forma escrita em alguns casos, como a compra e venda de imóveis de valor mais alto, que pede escritura pública. A dificuldade do acordo verbal é provar o que foi combinado, por isso vale guardar mensagens, comprovantes de pagamento e nomes de testemunhas.</p>
-      </details>
-      <details>
-        <summary>Depois de quanto tempo uma dívida prescreve?</summary>
-        <p>Depende do tipo de dívida. Para valores definidos em contrato ou boleto, o prazo costuma ser de 5 anos. Para aluguéis, é de 3 anos. Passado o prazo, o credor perde o direito de cobrar na Justiça, mas a contagem pode ser interrompida em algumas situações, como quando o devedor reconhece a dívida.</p>
-      </details>
-      <details>
-        <summary>Tenho contrato de compra do imóvel, mas não registrei. Já sou o dono?</summary>
-        <p>Perante a lei, ainda não. A propriedade só passa para o comprador com o registro na matrícula, no Cartório de Registro de Imóveis. O contrato dá direitos contra quem vendeu, mas, sem o registro, há risco de o imóvel ser vendido de novo ou penhorado por dívidas do vendedor.</p>
-      </details>
-      <details>
-        <summary>Moro há anos em um imóvel que não está no meu nome. Posso pedir usucapião?</summary>
-        <p>Pode ser possível, se você mora como se fosse dono, sem interrupção e sem oposição do proprietário. Os prazos variam. Na área urbana, um dos mais usados é o de 5 anos, para imóvel de até 250 m² usado como moradia por quem não tem outro imóvel. Em outras modalidades, chega a 15 anos. Quem mora de aluguel ou por empréstimo, em regra, não tem esse direito.</p>
-      </details>
-      <details>
-        <summary>Qual é o prazo para abrir o inventário?</summary>
-        <p>A lei prevê 2 meses a partir do falecimento. Depois disso ainda é possível abrir, mas pode haver multa sobre o imposto da herança, conforme a regra de cada estado. Quando todos os herdeiros estão de acordo, o inventário geralmente pode ser feito em cartório, com advogado.</p>
-      </details>
-      <details>
-        <summary>Dá para fazer o divórcio em cartório?</summary>
-        <p>Dá, quando o casal está de acordo, e a presença de um advogado é obrigatória. Se houver filhos menores, a guarda, a convivência e a pensão precisam ser resolvidas antes na Justiça. Sem acordo, o divórcio é feito por processo judicial.</p>
-      </details>
-      <details>
-        <summary>União estável precisa de documento para existir?</summary>
-        <p>Não. Ela existe quando a convivência é pública, contínua, duradoura e com objetivo de formar família, e não há prazo mínimo na lei. O documento ajuda a provar a data de início e a escolher o regime de bens. Sem contrato escrito, em regra vale a comunhão parcial.</p>
-      </details>
-      <details>
-        <summary>A pensão alimentícia termina sozinha quando o filho faz 18 anos?</summary>
-        <p>Não. Quem paga precisa pedir à Justiça o fim da obrigação, e o filho tem o direito de ser ouvido. A pensão pode continuar se ele ainda precisar, por exemplo, enquanto estuda. Parar de pagar por conta própria pode gerar cobrança e até prisão.</p>
-      </details>
-      <details>
-        <summary>Bateram no meu carro e a pessoa não quer pagar. O que eu faço?</summary>
-        <p>Reúna provas: fotos, boletim de ocorrência, contatos de testemunhas, conversas e orçamentos do conserto. Tente primeiro um acordo por escrito. Se não funcionar, é possível pedir a indenização na Justiça e, em regra, o prazo é de 3 anos.</p>
-      </details>
-      <details>
-        <summary>Preciso de advogado para entrar no Juizado de Pequenas Causas?</summary>
-        <p>Em causas de até 20 salários mínimos, não é obrigatório. Entre 20 e 40 salários mínimos, sim. Para recorrer da decisão, o advogado é necessário em qualquer valor. Mesmo quando é opcional, uma orientação antes de entrar ajuda a organizar as provas e o pedido.</p>
-      </details>
-    </div>
-    <p class="aviso-legal">Conteúdo informativo e geral. Cada caso tem detalhes próprios e deve ser avaliado por um advogado.</p>
   </div>
 </section>
 

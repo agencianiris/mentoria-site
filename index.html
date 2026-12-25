@@ -322,6 +322,10 @@ section{padding-block:clamp(80px, 10vw, 128px)}
 /* Perguntas */
 .advogado{background:var(--lilas-soft)}
 .advogado .faq summary::after{background:var(--papel)}
+.advogado-topo{display:grid;grid-template-columns:1fr minmax(0,320px);gap:clamp(28px, 5vw, 56px);align-items:center}
+.advogado-foto{margin:0;padding:8px;background:var(--papel);border:1px solid var(--linha);border-radius:12px}
+.advogado-foto img{display:block;width:100%;height:auto;border-radius:6px}
+@media (max-width:680px){.advogado-topo{grid-template-columns:1fr}}
 .aviso-legal{margin-top:28px;font-size:14px;color:var(--tinta-2)}
 .faq{margin-top:48px;border-top:1px solid var(--linha)}
 .faq details{border-bottom:1px solid var(--linha)}
@@ -808,10 +812,13 @@ footer b{color:var(--papel);font-weight:500}
 
 <section class="advogado" id="pergunte-ao-advogado">
   <div class="wrap narrow">
+    <div class="advogado-topo">
     <div class="cabeca">
       <div class="eyebrow">Direito civil</div>
       <h2 class="h2">Pergunte ao advogado</h2>
       <p class="lead">Dez dúvidas comuns do dia a dia sobre contratos, imóveis, família e herança, respondidas em linguagem simples.</p>
+    </div>
+      <figure class="advogado-foto"><img src="img/pergunte-ao-advogado.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Leandro Garcia e Zé Carlos sorrindo em uma selfie, com uma árvore de Natal ao fundo"></figure>
     </div>
     <div class="faq">
       <details>
